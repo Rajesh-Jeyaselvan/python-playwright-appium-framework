@@ -1,10 +1,18 @@
 products:
   backpack: "Sauce Labs Backpack"
   bike_light: "Sauce Labs Bike Light"
+  bolt_tshirt: "Sauce Labs Bolt T-Shirt"
+  fleece_jacket: "Sauce Labs Fleece Jacket"
 
 sort_options:
-  price_low_to_high: "lohi"
+  name_a_to_z: "az"
   name_z_to_a: "za"
+  price_low_to_high: "lohi"
+  price_high_to_low: "hilo"
+
+button_labels:
+  add_to_cart: "Add to cart"
+  remove: "Remove"
 
 checkout_customer:
   first_name: "Rajesh"
@@ -15,6 +23,7 @@ expected_messages:
   home_title: "Products"
   expected_item_count: 6
   order_complete: "Thank you for your order!"
+  order_complete_text: "Your order has been dispatched, and will arrive just as fast as the pony can get there!"
   missing_first_name: "Error: First Name is required"
   missing_last_name: "Error: Last Name is required"
   missing_postal_code: "Error: Postal Code is required"

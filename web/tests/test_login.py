@@ -81,3 +81,21 @@ class TestLoginNegative:
         login_page.login_with_values(case["username"], case["password"])
 
         assert LOGIN_DATA["expected_errors"]["wrong_password"] in login_page.error_text()
+
+    @allure.title("Login - Unauthenticated access to inventory redirects with error")
+    def test_unauthenticated_inventory_access_shows_error(self, page):
+        login_page = LoginPage(page)
+        login_page.open_path("inventory.html")
+
+        assert not login_page.is_logged_in()
+        assert LOGIN_DATA["expected_errors"]["auth_required_inventory"] in login_page.error_text()
+
+    @allure.title("Login - Error banner can be dismissed")
+    def test_dismiss_login_error_banner(self, page):
+        login_page = LoginPage(page)
+        login_page.open()
+        login_page.login("WrongPassword")
+
+        assert login_page.is_error_visible()
+        login_page.dismiss_error()
+        assert not login_page.is_error_visible(timeout_ms=1000)

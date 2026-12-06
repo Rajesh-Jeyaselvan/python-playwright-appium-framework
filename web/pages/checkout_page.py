@@ -37,6 +37,10 @@ class CheckoutPage(BasePage):
         """Complete the order."""
         self.utils.click(self.loc(self.S, "btnFinish"))
 
+    def get_overview_items(self) -> list[str]:
+        """Return product names listed in checkout overview."""
+        return self.utils.get_all_texts(self.loc(self.S, "overviewItemName"))
+
     def get_summary_amounts(self) -> tuple[float, float, float]:
         """Return (subtotal, tax, total) floats from checkout overview."""
         subtotal = float(self.utils.get_text(self.loc(self.S, "summarySubtotal")).split("$")[-1])
@@ -52,6 +56,10 @@ class CheckoutPage(BasePage):
     def get_confirmation_header(self) -> str:
         """Return order confirmation header text."""
         return self.utils.get_text(self.loc(self.S, "confirmationHeader"))
+
+    def get_confirmation_text(self) -> str:
+        """Return order confirmation description text."""
+        return self.utils.get_text(self.loc(self.S, "confirmationText"))
 
     def get_error_text(self) -> str:
         """Return checkout validation error text."""
