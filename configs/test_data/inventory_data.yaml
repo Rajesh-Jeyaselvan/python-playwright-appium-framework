@@ -12,5 +12,7 @@ checkout_customer:
   postal_code: "560001"
 
 expected_messages:
+  home_title: "Products"
+  expected_item_count: 6
   order_complete: "Thank you for your order!"
   missing_first_name: "Error: First Name is required"

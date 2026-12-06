@@ -8,4 +8,7 @@ steps:
   - name: "03 Checkout"
     files:
       test_checkout: "End-to-End Checkout"
+  - name: "04 Smoke Journey"
+    files:
+      test_smoke_e2e: "Full E2E Smoke Flow"
 other: "99 Other"

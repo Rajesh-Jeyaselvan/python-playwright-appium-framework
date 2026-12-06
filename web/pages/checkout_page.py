@@ -1,5 +1,7 @@
 """Checkout information and confirmation page object."""
 
+import allure
+
 from web.pages.base_page import BasePage
 
 
@@ -8,6 +10,7 @@ class CheckoutPage(BasePage):
 
     S = "WebCheckout"
 
+    @allure.step("Fill checkout customer info: {first_name} {last_name}")
     def fill_customer_info(
         self, first_name: str, last_name: str, postal_code: str
     ) -> None:
@@ -19,13 +22,20 @@ class CheckoutPage(BasePage):
         if postal_code:
             self.utils.fill(self.loc(self.S, "inputPostalCode"), postal_code)
 
+    @allure.step("Continue checkout to overview")
     def continue_checkout(self) -> None:
         """Submit customer details to proceed to overview."""
         self.utils.click(self.loc(self.S, "btnContinue"))
 
+    @allure.step("Finish order")
     def finish_checkout(self) -> None:
         """Complete the order."""
         self.utils.click(self.loc(self.S, "btnFinish"))
+
+    @allure.step("Return to home products page")
+    def back_to_home(self) -> None:
+        """Click Back Home after order completion."""
+        self.utils.click(self.loc(self.S, "btnBackHome"))
 
     def get_confirmation_header(self) -> str:
         """Return order confirmation header text."""

@@ -6,7 +6,27 @@ from pathlib import Path
 import allure
 import pytest
 
+from common.config_manager import ConfigManager
+
+ALLURE_RESULTS_DIR = Path("reports/allure-results")
 SCREENSHOT_DIR = Path("reports/screenshots")
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """Write Allure environment.properties at the end of a test run."""
+    try:
+        ALLURE_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        browser_cfg = ConfigManager.get_browser_config()
+        env_file = ALLURE_RESULTS_DIR / "environment.properties"
+        lines = [
+            f"Environment={ConfigManager.get_environment()}",
+            f"WebBaseURL={ConfigManager.get_url('base_url')}",
+            f"Browser={browser_cfg.get('type', 'chromium')}",
+            f"Headless={browser_cfg.get('headless', False)}",
+        ]
+        env_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    except Exception:
+        pass
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)

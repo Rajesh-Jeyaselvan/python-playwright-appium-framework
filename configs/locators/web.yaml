@@ -28,5 +28,6 @@ WebCheckout:
   inputPostalCode: "[data-test='postalCode']"
   btnContinue: "[data-test='continue']"
   btnFinish: "[data-test='finish']"
+  btnBackHome: "[data-test='back-to-products']"
   confirmationHeader: "[data-test='complete-header']"
   errorText: "[data-test='error']"
