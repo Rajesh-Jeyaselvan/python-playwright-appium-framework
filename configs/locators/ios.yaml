@@ -12,3 +12,32 @@ IosLogin:
 IosCatalog:
   productsTitle: "accessibility_id=Products"
   productItem: "accessibility_id=store item"
+  sortButton: "accessibility_id=sort button"
+  sortNameDesc: "accessibility_id=nameDesc"
+  sortPriceAsc: "accessibility_id=priceAsc"
+  firstProductTitle: "accessibility_id=Sauce Labs Backpack"
+  btnAddToCart: "accessibility_id=Add To Cart button"
+  cartBadge: "accessibility_id=tab bar option cart"
+  cartIcon: "accessibility_id=tab bar option cart"
+
+IosCart:
+  cartTitle: "accessibility_id=My Cart"
+  btnProceedToCheckout: "accessibility_id=Proceed To Checkout button"
+  btnRemoveItem: "accessibility_id=remove item"
+  emptyCartTitle: "accessibility_id=No Items"
+
+IosCheckout:
+  inputFullName: "accessibility_id=Full Name* input field"
+  inputAddress: "accessibility_id=Address Line 1* input field"
+  inputCity: "accessibility_id=City* input field"
+  inputZip: "accessibility_id=Zip Code* input field"
+  inputCountry: "accessibility_id=Country* input field"
+  btnToPayment: "accessibility_id=To Payment button"
+  inputCardName: "accessibility_id=Full Name* input field"
+  inputCardNumber: "accessibility_id=Card Number* input field"
+  inputExpiry: "accessibility_id=Expiration Date* input field"
+  inputCvv: "accessibility_id=Security Code* input field"
+  btnReviewOrder: "accessibility_id=Review Order button"
+  btnPlaceOrder: "accessibility_id=Place Order button"
+  confirmationTitle: "accessibility_id=Checkout Complete"
+  btnContinueShopping: "accessibility_id=Continue Shopping button"

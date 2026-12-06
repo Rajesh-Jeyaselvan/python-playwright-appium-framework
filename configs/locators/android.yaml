@@ -12,3 +12,32 @@ AndroidLogin:
 AndroidCatalog:
   productsTitle: "id=com.saucelabs.mydemoapp.android:id/productTV"
   productItem: "id=com.saucelabs.mydemoapp.android:id/productIV"
+  sortButton: "accessibility_id=Shows current sorting order and displays available sorting options"
+  sortNameDesc: "xpath=//*[@text='Name - Descending']"
+  sortPriceAsc: "xpath=//*[@text='Price - Ascending']"
+  firstProductTitle: "id=com.saucelabs.mydemoapp.android:id/titleTV"
+  btnAddToCart: "accessibility_id=Tap to add product to cart"
+  cartBadge: "id=com.saucelabs.mydemoapp.android:id/cartTV"
+  cartIcon: "id=com.saucelabs.mydemoapp.android:id/cartIV"
+
+AndroidCart:
+  cartTitle: "id=com.saucelabs.mydemoapp.android:id/productTV"
+  btnProceedToCheckout: "id=com.saucelabs.mydemoapp.android:id/cartBt"
+  btnRemoveItem: "id=com.saucelabs.mydemoapp.android:id/removeBt"
+  emptyCartTitle: "id=com.saucelabs.mydemoapp.android:id/noItemTitleTV"
+
+AndroidCheckout:
+  inputFullName: "id=com.saucelabs.mydemoapp.android:id/fullNameET"
+  inputAddress: "id=com.saucelabs.mydemoapp.android:id/address1ET"
+  inputCity: "id=com.saucelabs.mydemoapp.android:id/cityET"
+  inputZip: "id=com.saucelabs.mydemoapp.android:id/zipET"
+  inputCountry: "id=com.saucelabs.mydemoapp.android:id/countryET"
+  btnToPayment: "id=com.saucelabs.mydemoapp.android:id/paymentBtn"
+  inputCardName: "id=com.saucelabs.mydemoapp.android:id/nameET"
+  inputCardNumber: "id=com.saucelabs.mydemoapp.android:id/cardNumberET"
+  inputExpiry: "id=com.saucelabs.mydemoapp.android:id/expirationDateET"
+  inputCvv: "id=com.saucelabs.mydemoapp.android:id/securityCodeET"
+  btnReviewOrder: "id=com.saucelabs.mydemoapp.android:id/paymentBtn"
+  btnPlaceOrder: "id=com.saucelabs.mydemoapp.android:id/paymentBtn"
+  confirmationTitle: "id=com.saucelabs.mydemoapp.android:id/completeTV"
+  btnContinueShopping: "id=com.saucelabs.mydemoapp.android:id/shoopingBt"
