@@ -178,12 +178,25 @@ class APIUtils:
         return f"{self.base_url}/{endpoint.lstrip('/')}"
 
     def request(self, method: str, endpoint: str, **kwargs: Any) -> requests.Response:
-        """Execute HTTP request with logging and timeout."""
+        """Execute HTTP request with logging, timeout, and Allure attachment."""
         url = self._url(endpoint)
         kwargs.setdefault("timeout", self.timeout)
         self.log.info("API %s %s", method.upper(), url)
         response = self.session.request(method, url, **kwargs)
         self.log.debug("Response %s: %s", response.status_code, response.text[:500])
+
+        req_payload = kwargs.get("json") or kwargs.get("data")
+        if req_payload is not None:
+            allure.attach(
+                str(req_payload),
+                name=f"API Request: {method.upper()} {endpoint}",
+                attachment_type=allure.attachment_type.TEXT,
+            )
+        allure.attach(
+            f"Status: {response.status_code}\n{response.text[:2000]}",
+            name=f"API Response: {response.status_code}",
+            attachment_type=allure.attachment_type.TEXT,
+        )
         return response
 
     def get(self, endpoint: str, **kwargs: Any) -> requests.Response:

@@ -54,3 +54,52 @@ jobs:
       - name: Fail job if tests failed
         if: steps.pytest_run.outputs.outcome == 'failure'
         run: exit 1
+
+  allure-report:
+    needs: web-tests
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Allure results
+        uses: actions/download-artifact@v4
+        with:
+          name: allure-results
+          path: reports/allure-results
+
+      - name: Install Allure CLI and generate HTML report
+        run: |
+          ALLURE_VERSION="2.32.2"
+          curl -sSL "https://github.com/allure-framework/allure2/releases/download/${ALLURE_VERSION}/allure-${ALLURE_VERSION}.tgz" -o allure.tgz
+          tar -xzf allure.tgz
+          ./allure-${ALLURE_VERSION}/bin/allure generate reports/allure-results -o reports/allure-report --clean
+
+      - name: Publish Allure summary to workflow summary
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          from pathlib import Path
+          summary_path = Path("reports/allure-report/widgets/summary.json")
+          if summary_path.exists():
+              stats = json.loads(summary_path.read_text()).get("statistic", {})
+              lines = [
+                  "## Allure Test Report Summary",
+                  f"- **Total:** {stats.get('total', 0)}",
+                  f"- **Passed:** {stats.get('passed', 0)}",
+                  f"- **Failed:** {stats.get('failed', 0)}",
+                  f"- **Broken:** {stats.get('broken', 0)}",
+                  f"- **Skipped:** {stats.get('skipped', 0)}",
+                  "",
+                  "Download the `allure-html-report` artifact to view the full interactive report.",
+              ]
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  f.write("\n".join(lines) + "\n")
+          EOF
+
+      - name: Upload Allure HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-html-report
+          path: reports/allure-report
+          retention-days: 14
