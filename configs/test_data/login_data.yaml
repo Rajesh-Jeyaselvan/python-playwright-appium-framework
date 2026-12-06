@@ -14,3 +14,4 @@ expected_errors:
   empty_username: "Epic sadface: Username is required"
   empty_password: "Epic sadface: Password is required"
   locked_user: "Epic sadface: Sorry, this user has been locked out."
+  auth_required_inventory: "Epic sadface: You can only access '/inventory.html' when you are logged in."

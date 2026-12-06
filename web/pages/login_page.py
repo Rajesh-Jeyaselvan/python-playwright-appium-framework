@@ -16,6 +16,12 @@ class LoginPage(BasePage):
         """Navigate to the configured web base URL."""
         self.utils.navigate_to(ConfigManager.get_url("base_url"))
 
+    @allure.step("Open web path '{path}'")
+    def open_path(self, path: str) -> None:
+        """Navigate to a relative path under the configured web base URL."""
+        base_url = ConfigManager.get_url("base_url").rstrip("/")
+        self.utils.navigate_to(f"{base_url}/{path.lstrip('/')}")
+
     @allure.step("Log in as {account}")
     def login(self, account: str) -> None:
         """Log in using an account key from configs/config.yaml."""
@@ -32,6 +38,15 @@ class LoginPage(BasePage):
     def error_text(self) -> str:
         """Return visible login error banner text."""
         return self.utils.get_text(self.loc(self.S, "errorText"))
+
+    def is_error_visible(self, timeout_ms: int = 2000) -> bool:
+        """Check whether the login error banner is visible."""
+        return self.utils.is_visible(self.loc(self.S, "errorText"), timeout_ms=timeout_ms)
+
+    @allure.step("Dismiss login error banner")
+    def dismiss_error(self) -> None:
+        """Close the login error banner."""
+        self.utils.click(self.loc(self.S, "errorCloseBtn"))
 
     def is_login_enabled(self) -> bool:
         """Check whether the login button is enabled."""

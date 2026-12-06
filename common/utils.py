@@ -103,12 +103,19 @@ class WebUtils:
         loc.wait_for(state="visible", timeout=self.timeout_ms)
         return loc.inner_text(timeout=self.timeout_ms).strip()
 
+    def get_all_texts(self, selector: str) -> list[str]:
+        """Return trimmed inner text for all matching elements."""
+        return [el.inner_text().strip() for el in self.locator(selector).all()]
+
+    def get_count(self, selector: str) -> int:
+        """Return the number of elements matching selector."""
+        return self.locator(selector).count()
+
     def is_visible(self, selector: str, timeout_ms: int | None = None) -> bool:
         """Check whether an element becomes visible within timeout."""
+        effective_timeout = self.timeout_ms if timeout_ms is None else timeout_ms
         try:
-            self.locator(selector).wait_for(
-                state="visible", timeout=timeout_ms or self.timeout_ms
-            )
+            self.locator(selector).wait_for(state="visible", timeout=effective_timeout)
             return True
         except Exception:
             return False
