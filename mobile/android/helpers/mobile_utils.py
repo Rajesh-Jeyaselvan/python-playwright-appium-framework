@@ -47,6 +47,14 @@ class AndroidMobileUtils:
     def get_text(self, locator: str) -> str:
         return self.wait_for_element(locator).text.strip()
 
+    def is_visible(self, locator: str) -> bool:
+        """Return True if element is visible within wait timeout."""
+        try:
+            self.wait_for_element(locator)
+            return True
+        except Exception:
+            return False
+
     def hide_keyboard(self) -> None:
         """Hide soft keyboard only if currently shown."""
         try:

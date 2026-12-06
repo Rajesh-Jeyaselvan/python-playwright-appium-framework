@@ -1,0 +1,18 @@
+shipping:
+  full_name: "Rajesh QA"
+  address: "123 Automation Street"
+  city: "Bengaluru"
+  zip_code: "560001"
+  country: "India"
+
+payment:
+  card_name: "Rajesh QA"
+  card_number: "325812657568789"
+  expiry: "03/28"
+  cvv: "123"
+
+expected:
+  android_catalog_title: "Products"
+  ios_catalog_title: "Products"
+  android_checkout_complete: "Checkout Complete"
+  ios_checkout_complete: "Checkout Complete"
