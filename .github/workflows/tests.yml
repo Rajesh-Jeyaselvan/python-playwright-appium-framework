@@ -27,7 +27,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           pip install --no-cache-dir -r requirements.txt
-          playwright install chromium
+          playwright install --with-deps chromium
 
       - name: Run Web CI suite
         id: pytest_run

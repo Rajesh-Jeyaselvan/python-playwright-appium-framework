@@ -22,13 +22,22 @@ def browser() -> Generator[Browser, None, None]:
         browser_instance.close()
 
 
-@pytest.fixture(scope="function")
-def context(browser: Browser) -> Generator[BrowserContext, None, None]:
-    """Create a fresh isolated browser context per test."""
+def _new_context(browser: Browser) -> BrowserContext:
+    """Create a browser context configured with viewport and default timeouts."""
     viewport = ConfigManager.get_browser_config().get(
         "viewport", {"width": 1920, "height": 1080}
     )
+    timeout_ms = int(ConfigManager.get_waits_config().get("default_timeout", 30)) * 1000
     ctx = browser.new_context(viewport=viewport)
+    ctx.set_default_timeout(timeout_ms)
+    ctx.set_default_navigation_timeout(timeout_ms)
+    return ctx
+
+
+@pytest.fixture(scope="function")
+def context(browser: Browser) -> Generator[BrowserContext, None, None]:
+    """Create a fresh isolated browser context per test."""
+    ctx = _new_context(browser)
     yield ctx
     ctx.close()
 
@@ -44,10 +53,7 @@ def page(context: BrowserContext) -> Generator[Page, None, None]:
 def _create_logged_in_page(browser: Browser, account_name: str) -> Generator[Page, None, None]:
     from web.pages.login_page import LoginPage
 
-    viewport = ConfigManager.get_browser_config().get(
-        "viewport", {"width": 1920, "height": 1080}
-    )
-    ctx = browser.new_context(viewport=viewport)
+    ctx = _new_context(browser)
     pg = ctx.new_page()
     login_page = LoginPage(pg)
     login_page.open()
