@@ -1,0 +1,42 @@
+appium_server_url: "http://127.0.0.1:4723"
+
+android:
+  emulator:
+    platform_name: "Android"
+    automation_name: "UiAutomator2"
+    device_name: "emulator-5554"
+    app_path: "apps/android/mda-android.apk"
+    app_package: "com.saucelabs.mydemoapp.android"
+    app_activity: ".view.activities.SplashActivity"
+    no_reset: true
+    new_command_timeout: 120
+  real_device:
+    platform_name: "Android"
+    automation_name: "UiAutomator2"
+    device_name: "Android Device"
+    udid: "<from_adb_devices>"
+    app_path: "apps/android/mda-android.apk"
+    app_package: "com.saucelabs.mydemoapp.android"
+    app_activity: ".view.activities.SplashActivity"
+    no_reset: true
+    new_command_timeout: 120
+
+ios:
+  simulator:
+    platform_name: "iOS"
+    automation_name: "XCUITest"
+    device_name: "iPhone 15"
+    platform_version: "17.0"
+    app_path: "apps/ios/MyDemoApp.app"
+    bundle_id: "com.saucelabs.mydemoapp.ios"
+    no_reset: true
+    new_command_timeout: 120
+  real_device:
+    platform_name: "iOS"
+    automation_name: "XCUITest"
+    device_name: "iPhone"
+    udid: "<device_udid>"
+    bundle_id: "com.saucelabs.mydemoapp.ios"
+    xcode_org_id: "<TEAM_ID>"
+    xcode_signing_id: "iPhone Developer"
+    no_reset: true

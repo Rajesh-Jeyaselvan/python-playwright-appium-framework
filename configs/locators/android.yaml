@@ -1,0 +1,14 @@
+AndroidLogin:
+  btnMenu: "accessibility_id=View menu"
+  menuLoginItem: "accessibility_id=Login Menu Item"
+  menuLogoutItem: "accessibility_id=Logout Menu Item"
+  btnConfirmLogout: "id=android:id/button1"
+  inputUsername: "id=com.saucelabs.mydemoapp.android:id/nameET"
+  inputPassword: "id=com.saucelabs.mydemoapp.android:id/passwordET"
+  btnLogin: "id=com.saucelabs.mydemoapp.android:id/loginBtn"
+  errorText: "id=com.saucelabs.mydemoapp.android:id/passwordErrorTV"
+  usernameErrorText: "id=com.saucelabs.mydemoapp.android:id/nameErrorTV"
+
+AndroidCatalog:
+  productsTitle: "id=com.saucelabs.mydemoapp.android:id/productTV"
+  productItem: "id=com.saucelabs.mydemoapp.android:id/productIV"

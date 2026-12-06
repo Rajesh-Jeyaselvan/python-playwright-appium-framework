@@ -1,0 +1,8 @@
+appId: com.saucelabs.mydemoapp.android
+---
+- runFlow:
+    when:
+      true: "${ACTION == 'expect_error'}"
+    commands:
+      - assertVisible:
+          id: "com.saucelabs.mydemoapp.android:id/passwordErrorTV"

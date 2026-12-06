@@ -1,0 +1,56 @@
+name: Web & API Automation CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Twice a day on weekdays (06:00 & 18:00 UTC)
+    - cron: "0 6,18 * * 1-5"
+  workflow_dispatch:
+
+jobs:
+  web-tests:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.49.0-jammy
+    env:
+      CI: "true"
+      TEST_ENV: QA
+      WORKERS: 2
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python dependencies
+        run: |
+          pip install --no-cache-dir -r requirements.txt
+          playwright install chromium
+
+      - name: Run Web CI suite
+        id: pytest_run
+        continue-on-error: true
+        run: pytest web/tests -m ci -n ${{ env.WORKERS }} --dist loadscope
+
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: reports/allure-results
+          retention-days: 14
+
+      - name: Upload failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-screenshots
+          path: reports/screenshots
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Fail job if tests failed
+        if: steps.pytest_run.outputs.outcome == 'failure'
+        run: exit 1

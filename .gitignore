@@ -1,0 +1,27 @@
+# Python / virtual environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Test outputs, reports & logs
+reports/
+logs/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Mobile binaries
+apps/*.apk
+apps/*.ipa
+apps/*.app
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

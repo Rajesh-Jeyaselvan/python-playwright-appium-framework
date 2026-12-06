@@ -1,0 +1,17 @@
+appId: com.saucelabs.mydemoapp.android
+---
+- runFlow:
+    when:
+      true: "${ACTION == 'start_clean'}"
+    commands:
+      - launchApp:
+          clearState: true
+          stopApp: true
+
+- runFlow:
+    when:
+      true: "${ACTION == 'relaunch'}"
+    commands:
+      - launchApp:
+          clearState: false
+          stopApp: true

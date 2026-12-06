@@ -1,0 +1,19 @@
+appId: com.saucelabs.mydemoapp.android
+name: "Login - Valid user login and logout"
+---
+- runFlow:
+    file: ../pages/app_page.yaml
+    env:
+      ACTION: "start_clean"
+- runFlow:
+    file: ../pages/login_page.yaml
+    env:
+      ACTION: "open_login"
+- runFlow:
+    file: ../pages/login_page.yaml
+    env:
+      ACTION: "login"
+- runFlow:
+    file: ../pages/login_page.yaml
+    env:
+      ACTION: "logout"

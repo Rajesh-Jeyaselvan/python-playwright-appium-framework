@@ -1,0 +1,18 @@
+appId: com.saucelabs.mydemoapp.ios
+---
+- runFlow:
+    when:
+      true: "${ACTION == 'open_login'}"
+    commands:
+      - tapOn: "tab bar option menu"
+      - tapOn: "menu item log in"
+
+- runFlow:
+    when:
+      true: "${ACTION == 'login'}"
+    commands:
+      - tapOn: "Username input field"
+      - inputText: "${USERNAME}"
+      - tapOn: "Password input field"
+      - inputText: "${PASSWORD}"
+      - tapOn: "Login button"

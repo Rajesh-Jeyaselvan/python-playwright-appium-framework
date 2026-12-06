@@ -1,0 +1,15 @@
+appId: com.saucelabs.mydemoapp.ios
+name: "iOS Login - Valid user login"
+---
+- runFlow:
+    file: ../pages/app_page.yaml
+    env:
+      ACTION: "start_clean"
+- runFlow:
+    file: ../pages/login_page.yaml
+    env:
+      ACTION: "open_login"
+- runFlow:
+    file: ../pages/login_page.yaml
+    env:
+      ACTION: "login"

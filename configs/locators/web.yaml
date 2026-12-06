@@ -1,0 +1,32 @@
+WebLogin:
+  inputUsername: "[data-test='username']"
+  inputPassword: "[data-test='password']"
+  btnLogin: "[data-test='login-button']"
+  errorText: "[data-test='error']"
+  btnMenu: "#react-burger-menu-btn"
+  lnkLogout: "#logout_sidebar_link"
+
+WebInventory:
+  titleHeader: "[data-test='title']"
+  inventoryItems: "[data-test='inventory-item']"
+  itemName: "[data-test='inventory-item-name']"
+  sortDropdown: "[data-test='product-sort-container']"
+  cartBadge: "[data-test='shopping-cart-badge']"
+  cartLink: "[data-test='shopping-cart-link']"
+  addToCartButtonTemplate: "//div[@data-test='inventory-item-name' and text()='{item_name}']/ancestor::div[@data-test='inventory-item']//button"
+
+WebCart:
+  cartItems: "[data-test='inventory-item']"
+  cartItemName: "[data-test='inventory-item-name']"
+  btnCheckout: "[data-test='checkout']"
+  btnContinueShopping: "[data-test='continue-shopping']"
+  removeButtonTemplate: "//div[@data-test='inventory-item-name' and text()='{item_name}']/ancestor::div[@data-test='inventory-item']//button[text()='Remove']"
+
+WebCheckout:
+  inputFirstName: "[data-test='firstName']"
+  inputLastName: "[data-test='lastName']"
+  inputPostalCode: "[data-test='postalCode']"
+  btnContinue: "[data-test='continue']"
+  btnFinish: "[data-test='finish']"
+  confirmationHeader: "[data-test='complete-header']"
+  errorText: "[data-test='error']"

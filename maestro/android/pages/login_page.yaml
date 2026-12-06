@@ -1,0 +1,30 @@
+appId: com.saucelabs.mydemoapp.android
+---
+- runFlow:
+    when:
+      true: "${ACTION == 'open_login'}"
+    commands:
+      - tapOn: "View menu"
+      - tapOn: "Log In"
+
+- runFlow:
+    when:
+      true: "${ACTION == 'login'}"
+    commands:
+      - tapOn:
+          id: "com.saucelabs.mydemoapp.android:id/nameET"
+      - inputText: "${USERNAME}"
+      - tapOn:
+          id: "com.saucelabs.mydemoapp.android:id/passwordET"
+      - inputText: "${PASSWORD}"
+      - hideKeyboard
+      - tapOn:
+          id: "com.saucelabs.mydemoapp.android:id/loginBtn"
+
+- runFlow:
+    when:
+      true: "${ACTION == 'logout'}"
+    commands:
+      - tapOn: "View menu"
+      - tapOn: "Log Out"
+      - tapOn: "LOG OUT"

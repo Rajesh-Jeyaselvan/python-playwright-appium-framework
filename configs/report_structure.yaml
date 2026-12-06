@@ -1,0 +1,11 @@
+steps:
+  - name: "01 Login"
+    files:
+      test_login: "Authentication & Negative Login"
+  - name: "02 Inventory & Cart"
+    files:
+      test_inventory: "Product Catalog & Cart"
+  - name: "03 Checkout"
+    files:
+      test_checkout: "End-to-End Checkout"
+other: "99 Other"

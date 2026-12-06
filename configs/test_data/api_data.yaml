@@ -1,0 +1,19 @@
+booking_payload:
+  firstname: "Rajesh"
+  lastname: "Tester"
+  totalprice: 150
+  depositpaid: true
+  bookingdates:
+    checkin: "2026-01-01"
+    checkout: "2026-01-05"
+  additionalneeds: "Breakfast"
+
+updated_payload:
+  firstname: "Rajesh"
+  lastname: "Updated"
+  totalprice: 200
+  depositpaid: false
+  bookingdates:
+    checkin: "2026-02-01"
+    checkout: "2026-02-05"
+  additionalneeds: "Late Checkout"

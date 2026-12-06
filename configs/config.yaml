@@ -1,0 +1,78 @@
+ENV_QA:
+  web:
+    base_url: "https://www.saucedemo.com"
+  api:
+    base_url: "https://restful-booker.herokuapp.com"
+  credentials:
+    StandardUser:
+      username_env: "WEB_STANDARD_USERNAME"
+      password_env: "WEB_STANDARD_PASSWORD"
+      username: "standard_user"
+      password: "secret_sauce"
+      display_name: "Standard User"
+    AdminUser:
+      username_env: "WEB_ADMIN_USERNAME"
+      password_env: "WEB_ADMIN_PASSWORD"
+      username: "standard_user"
+      password: "secret_sauce"
+      display_name: "Admin User"
+    LockedUser:
+      username: "locked_out_user"
+      password: "secret_sauce"
+      display_name: "Locked User"
+    WrongPassword:
+      username: "standard_user"
+      password: "wrong_password_123"
+    UnknownUser:
+      username: "nobody@example.invalid"
+      password: "invalid_password"
+    ApiAdmin:
+      username_env: "API_USERNAME"
+      password_env: "API_PASSWORD"
+      username: "admin"
+      password: "password123"
+
+ENV_STAGING:
+  web:
+    base_url: "https://www.saucedemo.com"
+  api:
+    base_url: "https://restful-booker.herokuapp.com"
+  credentials:
+    StandardUser:
+      username: "standard_user"
+      password: "secret_sauce"
+      display_name: "Standard User"
+    AdminUser:
+      username: "standard_user"
+      password: "secret_sauce"
+      display_name: "Admin User"
+    WrongPassword:
+      username: "standard_user"
+      password: "wrong_password_123"
+    UnknownUser:
+      username: "nobody@example.invalid"
+      password: "invalid_password"
+    ApiAdmin:
+      username: "admin"
+      password: "password123"
+
+ENV_PROD:
+  web:
+    base_url: "https://www.saucedemo.com"
+  api:
+    base_url: "https://restful-booker.herokuapp.com"
+  credentials:
+    StandardUser:
+      username: "standard_user"
+      password: "secret_sauce"
+      display_name: "Standard User"
+
+browser:
+  type: chromium          # chromium | firefox | webkit
+  headless: false         # forced true automatically when CI env var is set
+  viewport:
+    width: 1920
+    height: 1080
+
+waits:
+  default_timeout: 30

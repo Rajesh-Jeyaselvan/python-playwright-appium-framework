@@ -1,0 +1,14 @@
+IosLogin:
+  btnMenu: "accessibility_id=tab bar option menu"
+  menuLoginItem: "accessibility_id=menu item log in"
+  menuLogoutItem: "accessibility_id=menu item log out"
+  btnConfirmLogout: "accessibility_id=Log Out"
+  inputUsername: "accessibility_id=Username input field"
+  inputPassword: "accessibility_id=Password input field"
+  btnLogin: "accessibility_id=Login button"
+  errorText: "accessibility_id=generic-error-message"
+  usernameErrorText: "accessibility_id=Username-error-message"
+
+IosCatalog:
+  productsTitle: "accessibility_id=Products"
+  productItem: "accessibility_id=store item"

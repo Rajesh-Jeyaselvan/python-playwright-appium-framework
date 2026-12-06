@@ -1,0 +1,9 @@
+appId: com.saucelabs.mydemoapp.ios
+---
+- runFlow:
+    when:
+      true: "${ACTION == 'start_clean'}"
+    commands:
+      - launchApp:
+          clearState: true
+          stopApp: true

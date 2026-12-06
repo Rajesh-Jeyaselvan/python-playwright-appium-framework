@@ -1,0 +1,16 @@
+invalid_emails:
+  - username: "plaintext"
+    password: "secret_sauce"
+    description: "missing @ and domain"
+  - username: "user@"
+    password: "secret_sauce"
+    description: "missing domain"
+  - username: "user@@domain.com"
+    password: "secret_sauce"
+    description: "double @"
+
+expected_errors:
+  wrong_password: "Epic sadface: Username and password do not match any user in this service"
+  empty_username: "Epic sadface: Username is required"
+  empty_password: "Epic sadface: Password is required"
+  locked_user: "Epic sadface: Sorry, this user has been locked out."

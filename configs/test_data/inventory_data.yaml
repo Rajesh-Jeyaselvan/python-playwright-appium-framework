@@ -1,0 +1,16 @@
+products:
+  backpack: "Sauce Labs Backpack"
+  bike_light: "Sauce Labs Bike Light"
+
+sort_options:
+  price_low_to_high: "lohi"
+  name_z_to_a: "za"
+
+checkout_customer:
+  first_name: "Rajesh"
+  last_name: "QA"
+  postal_code: "560001"
+
+expected_messages:
+  order_complete: "Thank you for your order!"
+  missing_first_name: "Error: First Name is required"

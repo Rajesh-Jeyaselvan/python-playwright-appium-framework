@@ -1,0 +1,42 @@
+"""Login page object for the web application."""
+
+from common.config_manager import ConfigManager
+from web.pages.base_page import BasePage
+
+
+class LoginPage(BasePage):
+    """Page object for login and logout actions."""
+
+    S = "WebLogin"
+
+    def open(self) -> None:
+        """Navigate to the configured web base URL."""
+        self.utils.navigate_to(ConfigManager.get_url("base_url"))
+
+    def login(self, account: str) -> None:
+        """Log in using an account key from configs/config.yaml."""
+        creds = ConfigManager.get_credentials(account)
+        self.login_with_values(creds["username"], creds["password"])
+
+    def login_with_values(self, username: str, password: str) -> None:
+        """Log in using explicit username and password strings."""
+        self.utils.fill(self.loc(self.S, "inputUsername"), username)
+        self.utils.fill(self.loc(self.S, "inputPassword"), password, mask_log=True)
+        self.utils.click(self.loc(self.S, "btnLogin"))
+
+    def error_text(self) -> str:
+        """Return visible login error banner text."""
+        return self.utils.get_text(self.loc(self.S, "errorText"))
+
+    def is_login_enabled(self) -> bool:
+        """Check whether the login button is enabled."""
+        return self.utils.is_enabled(self.loc(self.S, "btnLogin"))
+
+    def is_logged_in(self) -> bool:
+        """Verify navigation reached the inventory screen."""
+        return "inventory.html" in self.page.url
+
+    def logout(self) -> None:
+        """Open sidebar menu and log out."""
+        self.utils.click(self.loc(self.S, "btnMenu"))
+        self.utils.click(self.loc(self.S, "lnkLogout"))
