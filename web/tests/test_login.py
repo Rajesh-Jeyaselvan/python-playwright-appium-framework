@@ -61,6 +61,14 @@ class TestLoginNegative:
 
         assert LOGIN_DATA["expected_errors"]["empty_username"] in login_page.error_text()
 
+    @allure.title("Login - Empty password shows required error")
+    def test_empty_password_shows_error(self, page):
+        login_page = LoginPage(page)
+        login_page.open()
+        login_page.login_with_values("standard_user", "")
+
+        assert LOGIN_DATA["expected_errors"]["empty_password"] in login_page.error_text()
+
     @allure.title("Login - Invalid username format: {case[description]}")
     @pytest.mark.parametrize(
         "case",

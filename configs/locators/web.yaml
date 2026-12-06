@@ -5,14 +5,20 @@ WebLogin:
   errorText: "[data-test='error']"
   btnMenu: "#react-burger-menu-btn"
   lnkLogout: "#logout_sidebar_link"
+  lnkResetApp: "#reset_sidebar_link"
+  btnCloseMenu: "#react-burger-cross-btn"
 
 WebInventory:
   titleHeader: "[data-test='title']"
   inventoryItems: "[data-test='inventory-item']"
   itemName: "[data-test='inventory-item-name']"
+  itemPrice: "[data-test='inventory-item-price']"
   sortDropdown: "[data-test='product-sort-container']"
   cartBadge: "[data-test='shopping-cart-badge']"
   cartLink: "[data-test='shopping-cart-link']"
+  itemNameLinkTemplate: "//div[@data-test='inventory-item-name' and text()='{item_name}']"
+  detailAddToCart: "[data-test='add-to-cart']"
+  detailBackToProducts: "[data-test='back-to-products']"
   addToCartButtonTemplate: "//div[@data-test='inventory-item-name' and text()='{item_name}']/ancestor::div[@data-test='inventory-item']//button"
 
 WebCart:
@@ -27,6 +33,11 @@ WebCheckout:
   inputLastName: "[data-test='lastName']"
   inputPostalCode: "[data-test='postalCode']"
   btnContinue: "[data-test='continue']"
+  btnCancel: "[data-test='cancel']"
   btnFinish: "[data-test='finish']"
+  btnBackHome: "[data-test='back-to-products']"
+  summarySubtotal: "[data-test='subtotal-label']"
+  summaryTax: "[data-test='tax-label']"
+  summaryTotal: "[data-test='total-label']"
   confirmationHeader: "[data-test='complete-header']"
   errorText: "[data-test='error']"

@@ -1,5 +1,7 @@
 """Login page object for the web application."""
 
+import allure
+
 from common.config_manager import ConfigManager
 from web.pages.base_page import BasePage
 
@@ -9,15 +11,18 @@ class LoginPage(BasePage):
 
     S = "WebLogin"
 
+    @allure.step("Open web login page")
     def open(self) -> None:
         """Navigate to the configured web base URL."""
         self.utils.navigate_to(ConfigManager.get_url("base_url"))
 
+    @allure.step("Log in as {account}")
     def login(self, account: str) -> None:
         """Log in using an account key from configs/config.yaml."""
         creds = ConfigManager.get_credentials(account)
         self.login_with_values(creds["username"], creds["password"])
 
+    @allure.step("Submit login credentials")
     def login_with_values(self, username: str, password: str) -> None:
         """Log in using explicit username and password strings."""
         self.utils.fill(self.loc(self.S, "inputUsername"), username)
@@ -36,7 +41,15 @@ class LoginPage(BasePage):
         """Verify navigation reached the inventory screen."""
         return "inventory.html" in self.page.url
 
+    @allure.step("Log out from application")
     def logout(self) -> None:
         """Open sidebar menu and log out."""
         self.utils.click(self.loc(self.S, "btnMenu"))
         self.utils.click(self.loc(self.S, "lnkLogout"))
+
+    @allure.step("Reset application state from sidebar menu")
+    def reset_app_state(self) -> None:
+        """Open sidebar menu, reset app state, and close menu."""
+        self.utils.click(self.loc(self.S, "btnMenu"))
+        self.utils.click(self.loc(self.S, "lnkResetApp"))
+        self.utils.click(self.loc(self.S, "btnCloseMenu"))

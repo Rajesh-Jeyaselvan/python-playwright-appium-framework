@@ -12,5 +12,26 @@ checkout_customer:
   postal_code: "560001"
 
 expected_messages:
+  home_title: "Products"
+  expected_item_count: 6
   order_complete: "Thank you for your order!"
   missing_first_name: "Error: First Name is required"
+  missing_last_name: "Error: Last Name is required"
+  missing_postal_code: "Error: Postal Code is required"
+
+invalid_checkout_cases:
+  - first_name: ""
+    last_name: "QA"
+    postal_code: "560001"
+    expected_error: "Error: First Name is required"
+    description: "missing first name"
+  - first_name: "Rajesh"
+    last_name: ""
+    postal_code: "560001"
+    expected_error: "Error: Last Name is required"
+    description: "missing last name"
+  - first_name: "Rajesh"
+    last_name: "QA"
+    postal_code: ""
+    expected_error: "Error: Postal Code is required"
+    description: "missing postal code"
