@@ -46,3 +46,10 @@ class LoginPage(BasePage):
         """Open sidebar menu and log out."""
         self.utils.click(self.loc(self.S, "btnMenu"))
         self.utils.click(self.loc(self.S, "lnkLogout"))
+
+    @allure.step("Reset application state from sidebar menu")
+    def reset_app_state(self) -> None:
+        """Open sidebar menu, reset app state, and close menu."""
+        self.utils.click(self.loc(self.S, "btnMenu"))
+        self.utils.click(self.loc(self.S, "lnkResetApp"))
+        self.utils.click(self.loc(self.S, "btnCloseMenu"))

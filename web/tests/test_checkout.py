@@ -43,9 +43,28 @@ class TestCheckout:
             == INVENTORY_DATA["expected_messages"]["order_complete"]
         )
 
-    @allure.title("Checkout - Missing first name shows validation error")
-    @pytest.mark.negative
-    def test_checkout_missing_first_name_shows_error(self, user_page):
+    @allure.title("Checkout - Order summary total equals subtotal plus tax")
+    def test_checkout_order_summary_totals(self, user_page):
+        inventory = InventoryPage(user_page)
+        customer = INVENTORY_DATA["checkout_customer"]
+
+        inventory.add_to_cart_by_name(INVENTORY_DATA["products"]["backpack"])
+        inventory.go_to_cart()
+
+        cart = CartPage(user_page)
+        cart.proceed_to_checkout()
+
+        checkout = CheckoutPage(user_page)
+        checkout.fill_customer_info(
+            customer["first_name"], customer["last_name"], customer["postal_code"]
+        )
+        checkout.continue_checkout()
+
+        subtotal, tax, total = checkout.get_summary_amounts()
+        assert round(subtotal + tax, 2) == round(total, 2)
+
+    @allure.title("Checkout - Cancel returns user to cart page")
+    def test_cancel_checkout_returns_to_cart(self, user_page):
         inventory = InventoryPage(user_page)
         inventory.add_to_cart_by_name(INVENTORY_DATA["products"]["backpack"])
         inventory.go_to_cart()
@@ -54,10 +73,28 @@ class TestCheckout:
         cart.proceed_to_checkout()
 
         checkout = CheckoutPage(user_page)
-        checkout.fill_customer_info("", "QA", "560001")
+        checkout.cancel_checkout()
+        assert "cart.html" in user_page.url
+
+    @allure.title("Checkout - Validation error for {case[description]}")
+    @pytest.mark.negative
+    @pytest.mark.parametrize(
+        "case",
+        INVENTORY_DATA["invalid_checkout_cases"],
+        ids=lambda c: c["description"],
+    )
+    def test_checkout_missing_required_fields_shows_error(self, user_page, case):
+        inventory = InventoryPage(user_page)
+        inventory.add_to_cart_by_name(INVENTORY_DATA["products"]["backpack"])
+        inventory.go_to_cart()
+
+        cart = CartPage(user_page)
+        cart.proceed_to_checkout()
+
+        checkout = CheckoutPage(user_page)
+        checkout.fill_customer_info(
+            case["first_name"], case["last_name"], case["postal_code"]
+        )
         checkout.continue_checkout()
 
-        assert (
-            INVENTORY_DATA["expected_messages"]["missing_first_name"]
-            in checkout.get_error_text()
-        )
+        assert case["expected_error"] in checkout.get_error_text()

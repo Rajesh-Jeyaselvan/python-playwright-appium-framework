@@ -27,3 +27,8 @@ class CartPage(BasePage):
     def proceed_to_checkout(self) -> None:
         """Click Checkout button."""
         self.utils.click(self.loc(self.S, "btnCheckout"))
+
+    @allure.step("Continue shopping from cart")
+    def continue_shopping(self) -> None:
+        """Click Continue Shopping button."""
+        self.utils.click(self.loc(self.S, "btnContinueShopping"))

@@ -27,10 +27,22 @@ class CheckoutPage(BasePage):
         """Submit customer details to proceed to overview."""
         self.utils.click(self.loc(self.S, "btnContinue"))
 
+    @allure.step("Cancel checkout")
+    def cancel_checkout(self) -> None:
+        """Click Cancel on checkout page."""
+        self.utils.click(self.loc(self.S, "btnCancel"))
+
     @allure.step("Finish order")
     def finish_checkout(self) -> None:
         """Complete the order."""
         self.utils.click(self.loc(self.S, "btnFinish"))
+
+    def get_summary_amounts(self) -> tuple[float, float, float]:
+        """Return (subtotal, tax, total) floats from checkout overview."""
+        subtotal = float(self.utils.get_text(self.loc(self.S, "summarySubtotal")).split("$")[-1])
+        tax = float(self.utils.get_text(self.loc(self.S, "summaryTax")).split("$")[-1])
+        total = float(self.utils.get_text(self.loc(self.S, "summaryTotal")).split("$")[-1])
+        return subtotal, tax, total
 
     @allure.step("Return to home products page")
     def back_to_home(self) -> None:
